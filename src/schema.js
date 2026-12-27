@@ -1,0 +1,15 @@
+// 첫 요청 때 자동으로 만들어진다. 명령어로 DB를 준비할 필요가 없다.
+export const SCHEMA = [
+"CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+"CREATE TABLE IF NOT EXISTS cells(id TEXT PRIMARY KEY, name TEXT NOT NULL, sort INTEGER NOT NULL, salt TEXT NOT NULL, since INTEGER NOT NULL DEFAULT 0, mh TEXT NOT NULL DEFAULT '', lh TEXT NOT NULL DEFAULT '', mv TEXT NOT NULL DEFAULT '', lv TEXT NOT NULL DEFAULT '')",
+"CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, device TEXT NOT NULL, role TEXT NOT NULL, cell_id TEXT, v TEXT NOT NULL, identity TEXT, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)",
+"CREATE TABLE IF NOT EXISTS posts(id TEXT PRIMARY KEY, cell_id TEXT NOT NULL, name TEXT NOT NULL, name_key TEXT NOT NULL, author_key TEXT, legacy_pin TEXT, anon INTEGER NOT NULL DEFAULT 0, vis INTEGER NOT NULL CHECK(vis IN(1,2,3)), body TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, answered_at INTEGER, imported INTEGER NOT NULL DEFAULT 0, creator_session TEXT, request_id TEXT UNIQUE)",
+"CREATE INDEX IF NOT EXISTS posts_cell ON posts(cell_id, created_at)",
+"CREATE INDEX IF NOT EXISTS posts_author ON posts(author_key)",
+"CREATE TABLE IF NOT EXISTS prayers(post_id TEXT NOT NULL, device TEXT NOT NULL, day TEXT NOT NULL, owner TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL, PRIMARY KEY(post_id, device, day))",
+"CREATE INDEX IF NOT EXISTS prayers_owner ON prayers(owner)",
+"CREATE TABLE IF NOT EXISTS saves(owner TEXT NOT NULL, post_id TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(owner, post_id))",
+"CREATE TABLE IF NOT EXISTS reads(owner TEXT NOT NULL, key TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(owner, key))",
+"CREATE TABLE IF NOT EXISTS subs(id TEXT PRIMARY KEY, device TEXT NOT NULL, role TEXT NOT NULL, cell_id TEXT, v TEXT NOT NULL, identity TEXT, endpoint TEXT NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, new_posts INTEGER NOT NULL, personal INTEGER NOT NULL, expires_at INTEGER NOT NULL)",
+"CREATE TABLE IF NOT EXISTS fails(bucket TEXT NOT NULL, key TEXT NOT NULL, n INTEGER NOT NULL, until INTEGER NOT NULL, PRIMARY KEY(bucket, key))"
+];

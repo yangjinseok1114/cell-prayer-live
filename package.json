@@ -1,0 +1,1 @@
+{"name":"cell-prayer-live","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js","deploy":"wrangler deploy"},"devDependencies":{"http_ece":"^1.2.3","miniflare":"^4.20260730.0","wrangler":"^4.177.0"}}
